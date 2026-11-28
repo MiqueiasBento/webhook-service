@@ -4,6 +4,14 @@
 
 Serviço Spring Boot em Java 25 para entrega reutilizável de webhooks. A API cadastra destinos e envia eventos por HTTP POST de forma síncrona, com até três tentativas para falhas temporárias.
 
+## Funcionalidades e tecnologias
+
+- Cadastro, consulta, atualização e desativação de destinos HTTP/HTTPS.
+- Recebimento de eventos JSON, entrega com Retry e consulta do resultado persistido.
+- Proteção das rotas de negócio por API Key, validação de URLs e limites de tamanho.
+
+O projeto usa Java 25, Spring Boot 4, Maven, PostgreSQL 17, Spring Data JPA, Resilience4j Retry, SpringDoc OpenAPI e Docker Compose. O fluxo principal é `filtros → controllers → serviços → PostgreSQL e cliente HTTP`. O `DeliveryService` coordena tentativas e persistência; o `WebhookHttpClient` apenas envia o POST externo.
+
 ## Instalação e execução local
 
 Requisitos: JDK 25 e Docker com Compose. Importe `pom.xml` na IDE como projeto Maven e selecione o JDK 25. Na raiz deste repositório:
@@ -54,8 +62,30 @@ Exemplo de evento: `{"destinationId":1,"eventType":"order.created","payload":{"o
 
 Requisições inválidas retornam `400`, recursos ausentes retornam `404` e destinos inativos retornam `409`. O corpo de erro contém `field`, `message`, `statusCode` e `error`. A entrega é gravada antes do envio com `PROCESSING` e zero tentativas; ao final, são persistidos status, tentativas realizadas, última resposta disponível, erro e horário de conclusão. O Retry envolve apenas a comunicação HTTP; as gravações no banco ocorrem fora dessa espera.
 
+## Exemplo de uso
+
+Com a aplicação iniciada para a demonstração local e `python3 demo/receiver.py` em execução, cadastre um destino. Substitua o ID no segundo comando pelo valor retornado no cadastro:
+
+```sh
+curl -sS -X POST http://localhost:8080/api/v1/destinations \
+  -H "X-API-Key: $API_KEY" -H 'Content-Type: application/json' \
+  -d '{"name":"Teste local","url":"http://127.0.0.1:8090/webhook"}'
+
+curl -sS -X POST http://localhost:8080/api/v1/events \
+  -H "X-API-Key: $API_KEY" -H 'Content-Type: application/json' \
+  -d '{"destinationId":1,"eventType":"pedido_criado","payload":{"orderId":1523}}'
+```
+
+Uma entrega bem-sucedida retorna, por exemplo, `{"deliveryId":42,"status":"DELIVERED","attemptCount":1,"responseStatus":200,"errorMessage":null}`. Os IDs variam conforme o banco. Consulte o resultado em `GET /api/v1/deliveries/{deliveryId}`. A API pode responder HTTP `200` mesmo quando o status da entrega for `FAILED`; verifique o corpo.
+
+## Testes, estrutura e limites
+
+Execute `docker compose up -d --wait` e `./mvnw test`. Os testes JUnit usam PostgreSQL real e um destinatário HTTP local. `src/main/java/.../destination/` contém cadastro e política de URLs; `delivery/`, envio, Retry e histórico; `config/`, filtros e OpenAPI; `src/test/java/` espelha esses módulos. Os diagramas e o relatório ficam em `docs/`; a demonstração fica em `demo/`.
+
+A versão atual é síncrona, usa uma chave compartilhada e pode reenviar eventos após falhas temporárias. Não oferece fila, deduplicação nem migrações versionadas de banco. O bloqueio de destinos privados reduz o risco de SSRF, mas não elimina uma troca de resposta DNS entre validação e conexão.
+
 ## Demonstração e documentos
 
-Para a demonstração local, inicie a aplicação com `WEBHOOK_ALLOW_PRIVATE_DESTINATIONS=true ./mvnw spring-boot:run`. Em seguida, abra um terminal para `python3 demo/receiver.py` e outro para `bash demo/demo.sh` com `API_KEY` definida. O primeiro evento representa vendas e tem sucesso imediato; o segundo representa agendamentos e recebe duas respostas `500` antes do sucesso. Um script simula os dois contextos sem mudanças no serviço. Detalhes estão em [arquitetura](docs/arquitetura.md), [roteiro de demonstração](docs/demonstracao.md), [relatório técnico](docs/relatorio-tecnico.md) e [apresentação](docs/apresentacao.md).
+Para a demonstração local, inicie a aplicação com `WEBHOOK_ALLOW_PRIVATE_DESTINATIONS=true ./mvnw spring-boot:run`. Em seguida, abra um terminal para `python3 demo/receiver.py` e outro para `bash demo/demo.sh` com `API_KEY` definida. O primeiro evento representa vendas e tem sucesso imediato; o segundo representa agendamentos e recebe duas respostas `500` antes do sucesso. Um script simula os dois contextos sem mudanças no serviço. Detalhes estão em [arquitetura](docs/arquitetura.md), [roteiro de demonstração](docs/demonstracao.md), [relatório técnico em DOCX](docs/relatorio-tecnico.docx), [fonte Markdown do relatório](docs/relatorio-tecnico.md) e [apresentação](docs/apresentacao.md).
 
 Os arquivos Markdown são as fontes editáveis do relatório e da apresentação.
