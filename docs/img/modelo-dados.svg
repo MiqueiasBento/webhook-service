@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="480" viewBox="0 0 1060 480" role="img" aria-labelledby="title desc">
+  <title id="title">Modelo de dados de destinos e entregas</title>
+  <desc id="desc">Cada destino pode ter muitas entregas. A entrega registra payload, status, tentativas, última resposta e horários.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, sans-serif; fill: #17233b; }
+      .title { font-size: 23px; font-weight: 700; }
+      .head { font-size: 19px; font-weight: 700; fill: white; }
+      .field { font-size: 16px; }
+      .note { font-size: 15px; fill: #475569; }
+    </style>
+  </defs>
+  <rect width="1060" height="480" fill="#f8fafc"/>
+  <text x="40" y="44" class="title">Modelo relacional persistido</text>
+  <rect x="48" y="90" width="335" height="285" rx="13" fill="white" stroke="#2563eb" stroke-width="2"/>
+  <path d="M61 90 H370 Q383 90 383 103 V137 H48 V103 Q48 90 61 90" fill="#2563eb"/>
+  <text x="70" y="122" class="head">destinations</text>
+  <text x="70" y="171" class="field">id  ·  BIGINT  ·  PK</text>
+  <text x="70" y="206" class="field">name  ·  VARCHAR</text>
+  <text x="70" y="241" class="field">url  ·  VARCHAR</text>
+  <text x="70" y="276" class="field">active  ·  BOOLEAN</text>
+  <text x="70" y="311" class="field">created_at  ·  TIMESTAMP</text>
+  <text x="70" y="346" class="field">updated_at  ·  TIMESTAMP</text>
+  <rect x="590" y="64" width="420" height="360" rx="13" fill="white" stroke="#7c3aed" stroke-width="2"/>
+  <path d="M603 64 H997 Q1010 64 1010 77 V111 H590 V77 Q590 64 603 64" fill="#7c3aed"/>
+  <text x="612" y="96" class="head">deliveries</text>
+  <text x="612" y="143" class="field">id  ·  BIGINT  ·  PK</text>
+  <text x="612" y="172" class="field">destination_id  ·  BIGINT  ·  FK</text>
+  <text x="612" y="201" class="field">event_type  ·  VARCHAR</text>
+  <text x="612" y="230" class="field">payload  ·  TEXT</text>
+  <text x="612" y="259" class="field">status  ·  PROCESSING | DELIVERED | FAILED</text>
+  <text x="612" y="288" class="field">attempt_count  ·  INTEGER</text>
+  <text x="612" y="317" class="field">response_status  ·  INTEGER</text>
+  <text x="612" y="346" class="field">response_body, error_message  ·  TEXT</text>
+  <text x="612" y="375" class="field">created_at, completed_at  ·  TIMESTAMP</text>
+  <path d="M383 229 H590" fill="none" stroke="#475569" stroke-width="3"/>
+  <circle cx="405" cy="229" r="6" fill="#475569"/>
+  <path d="M570 214 L590 229 L570 244 M570 229 H590" fill="none" stroke="#475569" stroke-width="3"/>
+  <text x="425" y="211" class="note">1 destino</text>
+  <text x="425" y="256" class="note">N entregas</text>
+  <text x="48" y="448" class="note">O histórico guarda o resultado final e a última resposta disponível; não existe uma tabela por tentativa.</text>
+</svg>

@@ -29,11 +29,11 @@ Nota: Abrir o Swagger e mostrar o formato do evento.
 - Resultado final: DELIVERED ou FAILED, com contagem e última resposta
 Nota: Explicar por que HTTP 404 não deve ser repetido.
 
-# Demonstração: dois produtores
+# Demonstração: dois contextos produtores
 - Vendas envia pedido_criado: sucesso na primeira chamada
 - Agendamentos envia consulta_marcada: 500, 500, 200
 - Mesmo serviço, destinos configuráveis e payloads diferentes
-Nota: Executar python3 demo/receiver.py e bash demo/demo.sh em terminais separados.
+Nota: Um script simula os dois contextos. Iniciar a API com WEBHOOK_ALLOW_PRIVATE_DESTINATIONS=true, depois executar python3 demo/receiver.py e bash demo/demo.sh em terminais separados.
 
 # Verificação e limites
 - Testes JUnit exercitam API, banco real, timeout e políticas de Retry

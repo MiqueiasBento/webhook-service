@@ -56,6 +56,6 @@ Requisições inválidas retornam `400`, recursos ausentes retornam `404` e dest
 
 ## Demonstração e documentos
 
-Para a demonstração local, inicie a aplicação com `WEBHOOK_ALLOW_PRIVATE_DESTINATIONS=true ./mvnw spring-boot:run`. Em seguida, abra um terminal para `python3 demo/receiver.py` e outro para `bash demo/demo.sh`. O primeiro evento representa vendas e tem sucesso imediato; o segundo representa agendamentos e recebe duas respostas `500` antes do sucesso. O script mostra o mesmo serviço reutilizado sem mudanças no código. Detalhes estão em [arquitetura](docs/arquitetura.md), [roteiro de demonstração](docs/demonstracao.md), [relatório técnico](docs/relatorio-tecnico.pdf) e [apresentação](docs/apresentacao.pdf).
+Para a demonstração local, inicie a aplicação com `WEBHOOK_ALLOW_PRIVATE_DESTINATIONS=true ./mvnw spring-boot:run`. Em seguida, abra um terminal para `python3 demo/receiver.py` e outro para `bash demo/demo.sh` com `API_KEY` definida. O primeiro evento representa vendas e tem sucesso imediato; o segundo representa agendamentos e recebe duas respostas `500` antes do sucesso. Um script simula os dois contextos sem mudanças no serviço. Detalhes estão em [arquitetura](docs/arquitetura.md), [roteiro de demonstração](docs/demonstracao.md), [relatório técnico](docs/relatorio-tecnico.md) e [apresentação](docs/apresentacao.md).
 
-Os arquivos Markdown são as fontes editáveis dos PDFs. Para regenerá-los, instale `reportlab` em um ambiente Python e execute `python3 docs/gerar-pdfs.py`.
+Os arquivos Markdown são as fontes editáveis do relatório e da apresentação.

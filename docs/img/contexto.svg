@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="430" viewBox="0 0 1100 430" role="img" aria-labelledby="title desc">
+  <title id="title">Contexto do Webhook Service</title>
+  <desc id="desc">Dois contextos produtores enviam eventos à mesma API; o serviço persiste entregas no PostgreSQL e envia POST ao destinatário configurado.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker>
+    <style>
+      text { font-family: Arial, sans-serif; fill: #17233b; }
+      .title { font-size: 23px; font-weight: 700; }
+      .label { font-size: 18px; font-weight: 700; }
+      .small { font-size: 15px; fill: #475569; }
+      .box { stroke-width: 2; rx: 15; }
+      .line { fill: none; stroke: #475569; stroke-width: 2.5; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1100" height="430" fill="#f8fafc"/>
+  <text x="40" y="44" class="title">Um serviço, diferentes contextos de negócio</text>
+  <rect x="40" y="92" width="220" height="90" class="box" fill="#e0f2fe" stroke="#0284c7"/>
+  <text x="150" y="125" class="label" text-anchor="middle">Vendas</text>
+  <text x="150" y="151" class="small" text-anchor="middle">pedido_criado · orderId</text>
+  <rect x="40" y="228" width="220" height="90" class="box" fill="#e0f2fe" stroke="#0284c7"/>
+  <text x="150" y="261" class="label" text-anchor="middle">Agendamentos</text>
+  <text x="150" y="287" class="small" text-anchor="middle">consulta_marcada · appointmentId</text>
+  <rect x="370" y="145" width="320" height="120" class="box" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="530" y="186" class="label" text-anchor="middle">Webhook Service</text>
+  <text x="530" y="215" class="small" text-anchor="middle">API REST · validação · Retry</text>
+  <text x="530" y="239" class="small" text-anchor="middle">resultado e histórico</text>
+  <rect x="805" y="95" width="250" height="90" class="box" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="930" y="129" class="label" text-anchor="middle">Destinatário HTTP</text>
+  <text x="930" y="155" class="small" text-anchor="middle">URL cadastrada</text>
+  <rect x="805" y="270" width="250" height="90" class="box" fill="#fef3c7" stroke="#d97706"/>
+  <text x="930" y="304" class="label" text-anchor="middle">PostgreSQL</text>
+  <text x="930" y="330" class="small" text-anchor="middle">destinos e entregas</text>
+  <path d="M260 137 H319 V180 H370" class="line"/>
+  <path d="M260 273 H319 V229 H370" class="line"/>
+  <path d="M690 183 H750 V140 H805" class="line"/>
+  <path d="M690 230 H750 V315 H805" class="line"/>
+  <text x="285" y="112" class="small">JSON + X-API-Key</text>
+  <text x="718" y="120" class="small">POST</text>
+  <text x="708" y="339" class="small">JPA</text>
+  <text x="40" y="395" class="small">No repositório, um único script de demonstração simula os dois produtores.</text>
+</svg>

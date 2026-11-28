@@ -4,13 +4,9 @@
 
 O Webhook Service é um serviço REST independente. Aplicações produtoras enviam um evento JSON e identificam um destino previamente cadastrado. O serviço localiza a URL desse destino, faz um POST síncrono e registra o resultado. O produtor depende apenas do contrato HTTP; o serviço não contém regras específicas de vendas ou agendamentos.
 
-```text
-Produtor -> EventController -> DeliveryService -> WebhookHttpClient -> Destinatário
-                              |                     |
-                              +-> DeliveryRepository +-> Resilience4j Retry
-                              +-> DestinationService -> DestinationRepository
-                                                PostgreSQL
-```
+![Componentes do Webhook Service](img/arquitetura.svg)
+
+O Resilience4j Retry é configurado no `DeliveryService` e envolve a chamada ao `WebhookHttpClient`. Os repositórios persistem destinos e entregas no PostgreSQL.
 
 `DestinationController` e `DestinationService` gerenciam nome, URL e ativação. `EventController` recebe eventos e consulta resultados. `DeliveryService` coordena validação do destino, persistência e Retry. `WebhookHttpClient` conhece apenas HTTP. Spring Data JPA acessa o PostgreSQL. SpringDoc gera OpenAPI e Swagger UI; Bean Validation verifica entradas; Lombok reduz código repetitivo nas entidades. Um filtro valida `X-API-Key` nas rotas de negócio; a chave é fornecida por `API_KEY`.
 

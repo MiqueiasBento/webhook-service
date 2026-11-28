@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="560" viewBox="0 0 1160 560" role="img" aria-labelledby="title desc">
+  <title id="title">Arquitetura de componentes do Webhook Service</title>
+  <desc id="desc">A requisição passa pelos filtros e controllers; serviços coordenam regras e persistência; WebhookHttpClient realiza apenas a comunicação externa.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker>
+    <style>
+      text { font-family: Arial, sans-serif; fill: #17233b; }
+      .title { font-size: 23px; font-weight: 700; }
+      .label { font-size: 17px; font-weight: 700; }
+      .small { font-size: 14px; fill: #475569; }
+      .box { stroke-width: 2; rx: 13; }
+      .line { fill: none; stroke: #475569; stroke-width: 2.3; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1160" height="560" fill="#f8fafc"/>
+  <text x="35" y="43" class="title">Responsabilidades e dependências</text>
+  <rect x="35" y="100" width="175" height="90" class="box" fill="#e0f2fe" stroke="#0284c7"/>
+  <text x="122" y="135" class="label" text-anchor="middle">Produtor</text>
+  <text x="122" y="160" class="small" text-anchor="middle">HTTP + JSON</text>
+  <rect x="275" y="87" width="195" height="116" class="box" fill="#fef3c7" stroke="#d97706"/>
+  <text x="372" y="122" class="label" text-anchor="middle">Filtros</text>
+  <text x="372" y="148" class="small" text-anchor="middle">API Key</text>
+  <text x="372" y="170" class="small" text-anchor="middle">corpo até 1 MB</text>
+  <rect x="535" y="79" width="218" height="128" class="box" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="644" y="115" class="label" text-anchor="middle">Controllers</text>
+  <text x="644" y="142" class="small" text-anchor="middle">DestinationController</text>
+  <text x="644" y="165" class="small" text-anchor="middle">EventController</text>
+  <rect x="830" y="80" width="270" height="128" class="box" fill="#ede9fe" stroke="#7c3aed"/>
+  <text x="965" y="115" class="label" text-anchor="middle">Serviços</text>
+  <text x="965" y="142" class="small" text-anchor="middle">DestinationService</text>
+  <text x="965" y="165" class="small" text-anchor="middle">DeliveryService + Retry</text>
+  <rect x="615" y="310" width="235" height="98" class="box" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="732" y="346" class="label" text-anchor="middle">WebhookHttpClient</text>
+  <text x="732" y="374" class="small" text-anchor="middle">POST · sem persistência</text>
+  <rect x="925" y="314" width="175" height="90" class="box" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="1012" y="349" class="label" text-anchor="middle">Destinatário</text>
+  <text x="1012" y="375" class="small" text-anchor="middle">HTTP externo</text>
+  <rect x="275" y="310" width="225" height="98" class="box" fill="#fce7f3" stroke="#db2777"/>
+  <text x="387" y="346" class="label" text-anchor="middle">Repositories</text>
+  <text x="387" y="374" class="small" text-anchor="middle">Spring Data JPA</text>
+  <rect x="285" y="462" width="205" height="68" class="box" fill="#fef3c7" stroke="#d97706"/>
+  <text x="387" y="504" class="label" text-anchor="middle">PostgreSQL 17</text>
+  <path d="M210 145 H275" class="line"/>
+  <path d="M470 145 H535" class="line"/>
+  <path d="M753 145 H830" class="line"/>
+  <path d="M895 208 V255 H732 V310" class="line"/>
+  <path d="M1000 208 V271 H387 V310" class="line"/>
+  <path d="M850 359 H925" class="line"/>
+  <path d="M387 408 V462" class="line"/>
+  <text x="55" y="480" class="small">Validação de URL:</text>
+  <text x="55" y="502" class="small">cadastro e envio</text>
+</svg>
