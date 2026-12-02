@@ -33,7 +33,8 @@ public class ApiKeyFilter extends OncePerRequestFilter {
                 || path.startsWith("/api/v1/destinations/");
         boolean deliveries = path.equals("/api/v1/deliveries")
                 || path.startsWith("/api/v1/deliveries/");
-        return !(destinations || deliveries || path.equals("/api/v1/events"));
+        boolean events = path.equals("/api/v1/events") || path.equals("/api/v1/events/async");
+        return !(destinations || deliveries || events);
     }
 
     @Override

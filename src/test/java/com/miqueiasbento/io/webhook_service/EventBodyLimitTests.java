@@ -27,5 +27,10 @@ class EventBodyLimitTests {
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(new byte[1048577]))
                 .andExpect(status().isPayloadTooLarge());
+        mvc.perform(post("/api/v1/events/async")
+                .header("X-API-Key", "test-api-key")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(new byte[1048577]))
+                .andExpect(status().isPayloadTooLarge());
     }
 }

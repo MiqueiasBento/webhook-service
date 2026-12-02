@@ -34,7 +34,8 @@ public class EventBodyLimitFilter extends OncePerRequestFilter {
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
         String path = request.getRequestURI().substring(request.getContextPath().length());
-        return !path.equals("/api/v1/events") || !request.getMethod().equalsIgnoreCase("POST");
+        boolean events = path.equals("/api/v1/events") || path.equals("/api/v1/events/async");
+        return !events || !request.getMethod().equalsIgnoreCase("POST");
     }
 
     @Override
