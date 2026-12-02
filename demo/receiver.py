@@ -1,17 +1,24 @@
-"""Demo HTTP receiver: first event succeeds; second succeeds after two 500s."""
+"""Demo receiver: sales succeeds; each appointment succeeds after two 500s."""
 
 import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 
 class Handler(BaseHTTPRequestHandler):
-    calls = 0
+    appointment_attempts = {}
 
     def do_POST(self):
-        payload = self.rfile.read(int(self.headers.get("Content-Length", "0")))
-        Handler.calls += 1
-        status = 500 if Handler.calls in (2, 3) else 200
-        print(f"tentativa={Handler.calls} status={status} payload={payload.decode()}", flush=True)
+        raw = self.rfile.read(int(self.headers.get("Content-Length", "0")))
+        payload = json.loads(raw)
+        appointment_id = payload.get("appointmentId")
+        if appointment_id is None:
+            attempt = 1
+            status = 200
+        else:
+            attempt = Handler.appointment_attempts.get(appointment_id, 0) + 1
+            Handler.appointment_attempts[appointment_id] = attempt
+            status = 500 if attempt <= 2 else 200
+        print(f"tentativa={attempt} status={status} payload={raw.decode()}", flush=True)
         body = json.dumps({"received": status == 200}).encode()
         self.send_response(status)
         self.send_header("Content-Type", "application/json")

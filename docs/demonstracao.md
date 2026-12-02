@@ -9,9 +9,9 @@ Use quatro terminais na raiz de `webhook-service/`. Antes da apresentação, con
 3. Destinatário: `python3 demo/receiver.py`.
 4. Verificação: `./mvnw test` e, se desejar, abra `http://localhost:8080/swagger-ui/index.html`.
 
-Defina `API_KEY` também no quarto terminal e execute `bash demo/demo.sh`. O script cadastra dois destinos e simula dois contextos produtores com eventos de domínios diferentes; não são duas aplicações independentes. O resultado esperado é `pedido_criado` com `DELIVERED`, `attemptCount: 1`; depois `consulta_marcada` com `DELIVERED`, `attemptCount: 3`. O destinatário imprime a sequência de respostas `200`, `500`, `500`, `200` e os payloads recebidos. A segunda entrega leva cerca de três segundos pelas esperas de Retry.
+No quarto terminal, execute `bash demo/demo.sh`. O script usa `API_KEY` do ambiente ou do arquivo local `.env`, cadastra dois destinos e simula dois contextos produtores; não são duas aplicações independentes. O resultado esperado é `pedido_criado` com `DELIVERED`, `attemptCount: 1`; depois `consulta_marcada` com `DELIVERED`, `attemptCount: 3`. O destinatário imprime a sequência de respostas `200`, `500`, `500`, `200` e os payloads recebidos. O script também consulta cada entrega e confere o histórico persistido. A segunda entrega leva cerca de três segundos pelas esperas de Retry.
 
-Se repetir a demonstração, reinicie `demo/receiver.py` para zerar seu contador. Os destinos antigos permanecem no banco, mas o script cadastra novos IDs. Para consultar um resultado, copie o `deliveryId` devolvido pelo script e execute `curl -H "X-API-Key: $API_KEY" http://localhost:8080/api/v1/deliveries/ID`.
+É possível repetir `bash demo/demo.sh` sem reiniciar o receptor: cada execução usa um novo `appointmentId`, e o receptor controla as tentativas por agendamento. Os destinos antigos permanecem no banco, mas o script cadastra novos IDs. Para consultar manualmente um resultado, copie o `deliveryId` devolvido pelo script e execute `curl -H "X-API-Key: $API_KEY" http://localhost:8080/api/v1/deliveries/ID` após definir `API_KEY` no terminal.
 
 ## Apresentação
 
