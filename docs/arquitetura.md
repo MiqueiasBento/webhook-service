@@ -22,6 +22,12 @@ O Resilience4j Retry é configurado no `DeliveryService` e envolve a chamada ao 
 
 As gravações inicial e final são transações separadas do repositório. Não há transação de banco aberta durante a chamada externa nem durante as esperas do Retry.
 
+## Modalidade assíncrona
+
+`POST /api/v1/events/async` valida o mesmo contrato e salva a entrega como `PENDING` antes de responder HTTP `202`. Um worker agendado reserva linhas elegíveis no PostgreSQL, mudando-as para `PROCESSING` com horário e token de reserva. A seleção usa `FOR UPDATE SKIP LOCKED`, evitando que dois workers assumam a mesma linha ao mesmo tempo. Em seguida, o worker chama o processamento compartilhado do `DeliveryService`, que aplica o Retry já existente e grava o resultado final.
+
+A reserva e a atualização final são transações curtas, separadas da chamada HTTP. Se a aplicação cair, linhas `PROCESSING` com reserva vencida podem ser retomadas. A atualização final exige o token da reserva atual, impedindo que uma execução antiga sobrescreva o resultado de outra. Mesmo assim, uma tentativa externa pode ter sido concluída antes da queda ou após o vencimento da reserva; portanto, duplicatas são possíveis. O prazo padrão de dois minutos deve permanecer maior que a duração máxima esperada de uma entrega.
+
 ## Política de resiliência
 
 O padrão aplicado é **Retry**, implementado com `resilience4j-retry:2.4.0` por decoração explícita da chamada HTTP. Assim, o Retry atua sobre o envio, sem depender de interceptação AOP ou de chamadas internas entre métodos da mesma classe.

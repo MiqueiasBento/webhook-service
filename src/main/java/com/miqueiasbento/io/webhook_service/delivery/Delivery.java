@@ -42,4 +42,8 @@ public class Delivery {
     private LocalDateTime createdAt;
 
     private LocalDateTime completedAt;
+
+    private LocalDateTime processingStartedAt;
+
+    private String leaseToken;
 }

@@ -24,6 +24,7 @@ class ApiKeyFilterTests {
         mvc.perform(get("/api/v1/destinations/1").header("X-API-Key", "wrong"))
                 .andExpect(status().isUnauthorized());
         mvc.perform(post("/api/v1/events")).andExpect(status().isUnauthorized());
+        mvc.perform(post("/api/v1/events/async")).andExpect(status().isUnauthorized());
         mvc.perform(get("/api/v1/deliveries/1")).andExpect(status().isUnauthorized());
 
         mvc.perform(get("/api/v1/destinations").header("X-API-Key", "test-api-key"))

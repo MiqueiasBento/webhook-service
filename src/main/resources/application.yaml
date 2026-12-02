@@ -6,10 +6,14 @@ spring:
     username: ${SPRING_DATASOURCE_USERNAME:webhook}
     password: ${SPRING_DATASOURCE_PASSWORD:webhook}
   jpa:
+    defer-datasource-initialization: true
     hibernate:
       ddl-auto: update
     open-in-view: false
     show-sql: false
+  sql:
+    init:
+      mode: always
   config:
     import: optional:file:.env[.properties]
 
@@ -26,6 +30,13 @@ webhook:
     max-attempts: 3
     initial-wait: 1s
     multiplier: 2
+
+  async:
+    enabled: true
+    poll-delay-ms: 1000
+    initial-delay-ms: 1000
+    batch-size: 10
+    lease-duration: 2m
 
 app:
   security:
