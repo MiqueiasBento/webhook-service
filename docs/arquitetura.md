@@ -26,6 +26,8 @@ As gravações inicial e final são transações separadas do repositório. Não
 
 `POST /api/v1/events/async` valida o mesmo contrato e salva a entrega como `PENDING` antes de responder HTTP `202`. Um worker agendado reserva linhas elegíveis no PostgreSQL, mudando-as para `PROCESSING` com horário e token de reserva. A seleção usa `FOR UPDATE SKIP LOCKED`, evitando que dois workers assumam a mesma linha ao mesmo tempo. Em seguida, o worker chama o processamento compartilhado do `DeliveryService`, que aplica o Retry já existente e grava o resultado final.
 
+Se o destino for desativado entre a aceitação e o processamento, a entrega termina como `FAILED` sem chamada externa.
+
 A reserva e a atualização final são transações curtas, separadas da chamada HTTP. Se a aplicação cair, linhas `PROCESSING` com reserva vencida podem ser retomadas. A atualização final exige o token da reserva atual, impedindo que uma execução antiga sobrescreva o resultado de outra. Mesmo assim, uma tentativa externa pode ter sido concluída antes da queda ou após o vencimento da reserva; portanto, duplicatas são possíveis. O prazo padrão de dois minutos deve permanecer maior que a duração máxima esperada de uma entrega.
 
 ## Política de resiliência

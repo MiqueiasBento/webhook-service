@@ -23,8 +23,6 @@ public class EventController {
         return DeliveryResponse.from(delivery);
     }
 
-    @Operation(summary = "Aceita um evento para entrega assíncrona")
-    @ApiResponse(responseCode = "202", description = "Entrega persistida como PENDING")
     @PostMapping("/api/v1/events/async")
     public ResponseEntity<DeliveryResponse> publishAsync(@Valid @RequestBody EventRequest request) {
         return ResponseEntity.status(HttpStatus.ACCEPTED).body(DeliveryResponse.from(service.enqueue(request)));

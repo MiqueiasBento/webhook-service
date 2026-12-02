@@ -28,7 +28,7 @@ Os filtros de API Key e limite de 1 MB agora incluem `/api/v1/events/async`. A p
 
 ## Testes executados
 
-`./mvnw test` concluiu **22 testes, sem falhas ou erros**, com PostgreSQL real. Os quatro cenários novos verificam: resposta `202/PENDING` persistida antes de qualquer chamada HTTP; processamento posterior bem-sucedido; recuperação de `500, 500, 200` e esgotamento em três `500`; reserva concorrente de uma única entrega; recuperação de reserva vencida com proteção contra gravação por token antigo. Os 18 testes anteriores continuam cobrindo o fluxo síncrono, segurança, validações e Retry.
+`./mvnw test` concluiu **23 testes, sem falhas ou erros**, com PostgreSQL real. Os cinco cenários novos verificam: resposta `202/PENDING` persistida antes de qualquer chamada HTTP; processamento posterior bem-sucedido; recuperação de `500, 500, 200` e esgotamento em três `500`; reserva concorrente de uma única entrega; recuperação de reserva vencida com proteção contra gravação por token antigo; e bloqueio do envio quando um destino é desativado após a aceitação. Os 18 testes anteriores continuam cobrindo o fluxo síncrono, segurança, validações e Retry.
 
 ## Demonstração executada
 

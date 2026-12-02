@@ -85,6 +85,12 @@ public class DeliveryService {
 
     private Delivery processDelivery(Delivery delivery) {
         Destination destination = delivery.getDestination();
+        if (!destination.isActive()) {
+            delivery.setStatus(DeliveryStatus.FAILED);
+            delivery.setErrorMessage("Destination is inactive");
+            delivery.setCompletedAt(LocalDateTime.now());
+            return delivery;
+        }
         long startedNanos = System.nanoTime();
         Long deliveryId = delivery.getId();
         log.info("Delivery started: deliveryId={}, destinationId={}", deliveryId, destination.getId());

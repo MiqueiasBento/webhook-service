@@ -160,6 +160,31 @@ class AsyncDeliveryTests {
         }
     }
 
+    @Test
+    void doesNotSendToDestinationDeactivatedAfterAcceptance() throws Exception {
+        AtomicInteger calls = new AtomicInteger();
+        HttpServer server = server();
+        server.createContext("/hook", exchange -> {
+            calls.incrementAndGet();
+            exchange.sendResponseHeaders(200, -1);
+            exchange.close();
+        });
+        server.start();
+        try {
+            Destination destination = destination(server, "/hook");
+            Delivery pending = service.enqueue(event(destination));
+            destination.setActive(false);
+            destinations.save(destination);
+            assertThat(worker.processAvailable()).isEqualTo(1);
+            Delivery result = deliveries.findById(pending.getId()).orElseThrow();
+            assertThat(result.getStatus()).isEqualTo(DeliveryStatus.FAILED);
+            assertThat(result.getAttemptCount()).isZero();
+            assertThat(calls.get()).isZero();
+        } finally {
+            server.stop(0);
+        }
+    }
+
     private HttpServer server() throws Exception {
         return HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
     }
